@@ -152,8 +152,8 @@ const SCENARIOS: Scenario[] = [
         variant: "primary",
         steps: [
           { nodeId: "lb", state: "active", hopMs: 2, logLevel: "INFO", logMsg: "LB routed POST /v1/quotes/calculate -> pod-04" },
-          { nodeId: "api", edgeId: "lb-api", state: "active", edgeState: "active", hopMs: 1, logLevel: "INFO", logMsg: "Product Config API checking local LRU for sku=IUL_CA" },
-          { nodeId: "lru", edgeId: "api-lru", state: "hit", edgeState: "hit", hopMs: 1, logLevel: "OK", logMsg: "LRU HIT (key=rate:IUL_CA:v4) -> +1ms (-20ms saved)" },
+          { nodeId: "api", edgeId: "lb-api", state: "active", edgeState: "active", hopMs: 1, logLevel: "INFO", logMsg: "Product Config API checking local LRU for sku=SKU_A" },
+          { nodeId: "lru", edgeId: "api-lru", state: "hit", edgeState: "hit", hopMs: 1, logLevel: "OK", logMsg: "LRU HIT (key=rate:SKU_A:v4) -> +1ms (-20ms saved)" },
           { nodeId: "redis", state: "bypassed", hopMs: 0, logLevel: "INFO", logMsg: "Redis bypassed (0 network hops)" },
           { nodeId: "db", state: "bypassed", hopMs: 0, logLevel: "OK", logMsg: "Quote returned in 4ms total" },
         ],
@@ -164,7 +164,7 @@ const SCENARIOS: Scenario[] = [
         variant: "secondary",
         steps: [
           { nodeId: "lb", state: "active", hopMs: 2, logLevel: "INFO", logMsg: "LB routed POST /v1/quotes/calculate -> pod-07" },
-          { nodeId: "api", edgeId: "lb-api", state: "active", edgeState: "active", hopMs: 1, logLevel: "INFO", logMsg: "Cold pod: local LRU miss for sku=TERM_20" },
+          { nodeId: "api", edgeId: "lb-api", state: "active", edgeState: "active", hopMs: 1, logLevel: "INFO", logMsg: "Cold pod: local LRU miss for sku=SKU_B" },
           { nodeId: "lru", edgeId: "api-lru", state: "bypassed", edgeState: "fallback", hopMs: 1, logLevel: "WARN", logMsg: "LRU MISS -> falling through to Redis Cluster" },
           { nodeId: "redis", edgeId: "api-redis", state: "hit", edgeState: "hit", hopMs: 18, logLevel: "OK", logMsg: "Redis HIT (+18ms) -> hydrated local LRU cache" },
           { nodeId: "db", state: "bypassed", hopMs: 0, logLevel: "OK", logMsg: "Quote returned in 22ms total" },
@@ -396,7 +396,7 @@ const SCENARIOS: Scenario[] = [
         subtitle: "Async Packet Worker",
         pattern: "Queue + Slow-Queue Isolation",
         contract: "processAdverseLetter(jobId, mockBaggage)",
-        guardrail: "Isolates heavy TruStage/Aflac PDFs from fast paths",
+        guardrail: "Isolates heavy carrier PDF packets from fast paths",
         x: 47,
         y: 26,
       },
@@ -432,10 +432,10 @@ const SCENARIOS: Scenario[] = [
     actions: [
       {
         id: "adverse_link",
-        label: "TruStage Adverse Link",
+        label: "Carrier Adverse Link",
         variant: "primary",
         steps: [
-          { nodeId: "client", state: "active", hopMs: 4, logLevel: "INFO", logMsg: "DocumentServiceClient triggered TruStage adverse action letter" },
+          { nodeId: "client", state: "active", hopMs: 4, logLevel: "INFO", logMsg: "DocumentServiceClient triggered carrier adverse action letter" },
           { nodeId: "queue", edgeId: "client-queue", state: "active", edgeState: "active", hopMs: 32, logLevel: "INFO", logMsg: "Slow-queue worker rendered PDF & masked RE to last 4" },
           { nodeId: "links", edgeId: "queue-links", state: "hit", edgeState: "hit", hopMs: 9, logLevel: "OK", logMsg: "Hashed delivery link created (single-use atomic claim)" },
           { nodeId: "kafka", edgeId: "queue-kafka", state: "hit", edgeState: "hit", hopMs: 6, logLevel: "OK", logMsg: "Emitted generic email trigger with brand + issueState" },
@@ -540,7 +540,7 @@ const SCENARIOS: Scenario[] = [
         variant: "danger",
         steps: [
           { nodeId: "ui", state: "active", hopMs: 4, logLevel: "INFO", logMsg: "Config PR modifies BGA decrease factor datatype" },
-          { nodeId: "golden", edgeId: "ui-golden", state: "error", edgeState: "error", hopMs: 29, logLevel: "ERR", logMsg: "Golden Test mismatch on BGA 5026 term band" },
+          { nodeId: "golden", edgeId: "ui-golden", state: "error", edgeState: "error", hopMs: 29, logLevel: "ERR", logMsg: "Golden Test mismatch on PLAN_V2 term band" },
           { nodeId: "ai", edgeId: "golden-ai", state: "error", edgeState: "error", hopMs: 95, logLevel: "ERR", logMsg: "AI PR Reviewer flagged breaking change -> publish blocked" },
           { nodeId: "db", state: "bypassed", hopMs: 0, logLevel: "OK", logMsg: "Production PCV untouched (0 customer impact)" },
         ],
@@ -550,13 +550,13 @@ const SCENARIOS: Scenario[] = [
   {
     id: "aiops",
     tabLabel: "6. Observability + Health",
-    title: "Reliability Ops: 5,719-Monitor Audit, PagerDuty & Daily Health Report",
+    title: "Reliability Ops: 5,000+ Monitor Audit, PagerDuty & Daily Health Report",
     objects: [
       {
         id: "dd",
         name: "Datadog + PagerDuty",
         kind: "EXT",
-        subtitle: "5,719 Monitors",
+        subtitle: "5,000+ Monitors",
         pattern: "SLO + PagerDuty Mapping",
         contract: "querySLOs(services, window='7d')",
         guardrail: "Verifies real on-call paging coverage per service",
@@ -589,7 +589,7 @@ const SCENARIOS: Scenario[] = [
         id: "reconcile",
         name: "Feed Reconciler",
         kind: "LRU",
-        subtitle: "6,290 Policies",
+        subtitle: "6,000+ Policies",
         pattern: "50-State Parity Check",
         contract: "reconcileCarrierFeed(policies[6290]): MismatchReport",
         guardrail: "Explained ~98% mismatches; isolated edge cases for product",
@@ -620,17 +620,17 @@ const SCENARIOS: Scenario[] = [
         label: "Run Daily Health",
         variant: "primary",
         steps: [
-          { nodeId: "dd", state: "active", hopMs: 45, logLevel: "INFO", logMsg: "Queried SLOs & 5,719-monitor PagerDuty coverage" },
+          { nodeId: "dd", state: "active", hopMs: 45, logLevel: "INFO", logMsg: "Queried SLOs & 5,000+ monitor PagerDuty coverage" },
           { nodeId: "n8n", edgeId: "dd-n8n", state: "hit", edgeState: "hit", hopMs: 28, logLevel: "OK", logMsg: "Classified red/amber items with likely cause & effect" },
           { nodeId: "slack", edgeId: "n8n-slack", state: "hit", edgeState: "hit", hopMs: 19, logLevel: "OK", logMsg: "Posted 08:00 IST plain-English health summary to Slack" },
         ],
       },
       {
         id: "quote_sync",
-        label: "Audit 6,290 Policies",
+        label: "Audit 6,000+ Policies",
         variant: "secondary",
         steps: [
-          { nodeId: "reconcile", state: "active", hopMs: 65, logLevel: "INFO", logMsg: "Audited 6,290 carrier policies (~98% explained via DOB age)" },
+          { nodeId: "reconcile", state: "active", hopMs: 65, logLevel: "INFO", logMsg: "Audited 6,000+ carrier policies (~98% explained via DOB age)" },
           { nodeId: "syncdb", edgeId: "reconcile-sync", state: "hit", edgeState: "hit", hopMs: 22, logLevel: "OK", logMsg: "Categorized remaining edge cases & updated runbooks" },
         ],
       },
@@ -1061,7 +1061,7 @@ export function ControlPlaneSimulator() {
         blockedNodeIds.add("syncdb");
         computedVerdict = {
           tone: "err",
-          text: "Unsafe Quote Sync: Cannot sync quotes without running 6,290-policy TruStage reconciliation first!",
+          text: "Unsafe Quote Sync: Cannot sync quotes without running 6,000+ policy carrier reconciliation first!",
         };
       } else if (sawFault) {
         computedVerdict = {

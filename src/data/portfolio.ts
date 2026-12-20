@@ -535,7 +535,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     outcomes: [
-      "Delivered TruStage adverse action letters and core policy document generation cleanly from the dedicated service.",
+      "Delivered carrier adverse action letters and core policy document generation cleanly from the dedicated service.",
       "Created reusable team playbooks and automated PDF-diff checks to accelerate future carrier migrations.",
     ],
   },
@@ -548,11 +548,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     timeline: "Production",
     stack: ["Ory Hydra", "JWT", "Datadog", "PagerDuty", "Kafka", "AI Tooling"],
     summary:
-      "Protected sensitive customer PII across 100+ legacy endpoints, secured 30+ automated data jobs with OAuth 2.0, audited 5,719 Datadog monitors, and shipped daily automated service health reporting.",
+      "Protected sensitive customer PII across 100+ legacy endpoints, secured 30+ automated data jobs with OAuth 2.0, audited 5,000+ Datadog monitors, and shipped daily automated service health reporting.",
     pipeline: [
       "OAuth 2.0 & Service Mesh",
       "Role-Based PII Guard",
-      "5,719-Monitor Audit",
+      "5,000+ Monitor Audit",
       "Automated Health Reports",
     ],
     metrics: [
@@ -568,7 +568,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         label: "Observability Audit",
-        value: "5,719",
+        value: "5,000+",
         detail: "Datadog monitors mapped to on-call",
       },
     ],
@@ -625,7 +625,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         title: "Auditing real monitor-to-PagerDuty coverage instead of assuming green",
         detail:
-          "Audited all 5,719 Datadog monitors to verify which services actually page on-call, eliminating silent blind spots.",
+          "Audited 5,000+ Datadog monitors to verify which services actually page on-call, eliminating silent blind spots.",
       },
     ],
     failureModes: [
@@ -801,14 +801,14 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
     date: "2026-12",
     readTime: "4 min",
     tag: "RFC",
-    title: "Auditing 5,719 Monitors & Automating Daily Service Health Reports",
+    title: "Auditing 5,000+ Monitors & Automating Daily Service Health Reports",
     summary:
       "Turning raw Datadog and PagerDuty telemetry into clear, actionable morning health summaries for engineering and leadership.",
     sections: [
       {
         heading: "Eliminating Blind Spots",
         body: [
-          "By auditing all 5,719 monitors to map true on-call coverage, we built automated daily Slack summaries that highlight real customer impact rather than noisy raw metrics.",
+          "By auditing 5,000+ monitors to map true on-call coverage, we built automated daily Slack summaries that highlight real customer impact rather than noisy raw metrics.",
         ],
       },
     ],

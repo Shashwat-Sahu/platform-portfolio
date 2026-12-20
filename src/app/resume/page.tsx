@@ -121,7 +121,7 @@ export default function ResumePage() {
                 </li>
                 <li>
                   Delivered consumer funnel launches (California IUL + Choice bundle solo,
-                  Protective Spirit AAA funnel, TruStage WA secondary addressee) and audited 5,719
+                  Protective Spirit AAA funnel, WA secondary addressee) and audited 5,000+
                   Datadog monitors for on-call coverage.
                 </li>
               </ul>
@@ -137,7 +137,7 @@ export default function ResumePage() {
               <ul className="mt-2 list-disc space-y-1.5 pl-5">
                 <li>
                   Developed a real-time market data streaming service with .NET Core and SignalR on
-                  Wells Fargo&apos;s custom Carina grid.
+                  an internal market-data grid.
                 </li>
                 <li>
                   Delivered an authorization-based admin portal for 100,000+ parameters (50%
