@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 let ephemeralViews = 1;
 const VIEW_KEY = "portfolio:views:total";
+const COUNTER_API_BASE = "https://api.counterapi.dev/v1/shashwat-sahu-portfolio/views";
 
 function getRedisConfig() {
   const url =
@@ -30,12 +31,31 @@ async function callRedis(command: "get" | "incr") {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+async function callCounterApi(increment: boolean) {
+  const endpoint = increment ? `${COUNTER_API_BASE}/up` : COUNTER_API_BASE;
+  const res = await fetch(endpoint, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(3000),
+  });
+  if (!res.ok) return null;
+  const data = (await res.json()) as { count?: number };
+  return typeof data.count === "number" ? data.count : null;
+}
+
 export async function GET() {
   try {
     const redisVal = await callRedis("get");
     if (redisVal !== null) {
       return NextResponse.json(
         { views: redisVal, storage: "redis" },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const counterVal = await callCounterApi(false);
+    if (counterVal !== null) {
+      return NextResponse.json(
+        { views: counterVal, storage: "counterapi" },
         { headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -55,6 +75,14 @@ export async function POST() {
     if (redisVal !== null) {
       return NextResponse.json(
         { views: redisVal, storage: "redis" },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const counterVal = await callCounterApi(true);
+    if (counterVal !== null) {
+      return NextResponse.json(
+        { views: counterVal, storage: "counterapi" },
         { headers: { "Cache-Control": "no-store" } }
       );
     }
