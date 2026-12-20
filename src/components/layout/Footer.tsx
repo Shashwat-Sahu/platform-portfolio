@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PROFILE } from "@/data/portfolio";
+import { ViewCounter } from "@/components/layout/ViewCounter";
 
 export function Footer() {
   return (
@@ -22,6 +23,8 @@ export function Footer() {
           <Link href="/api/health" className="hover:text-zinc-300">
             /api/health
           </Link>
+          <span>·</span>
+          <ViewCounter />
         </div>
 
         <div className="flex items-center gap-4 font-mono">
