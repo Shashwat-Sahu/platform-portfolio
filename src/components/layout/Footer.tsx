@@ -4,7 +4,7 @@ import { ViewCounter } from "@/components/layout/ViewCounter";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-zinc-800/80 bg-[#09090B]">
+    <footer className="mt-20 border-t border-zinc-800/80 bg-[#09090B] print:hidden">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex flex-wrap items-center gap-3 font-mono">
           <span className="inline-flex items-center gap-1.5 text-zinc-300">

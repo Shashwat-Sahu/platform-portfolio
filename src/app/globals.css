@@ -190,3 +190,16 @@ html.light .text-red-400 {
     scroll-behavior: auto;
   }
 }
+
+@page {
+  size: auto;
+  margin: 0.35in 0.45in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
