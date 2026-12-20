@@ -1,8 +1,37 @@
 @import "tailwindcss";
 
 :root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --surface: #111114;
+  --surface-elevated: #18181b;
+  --border: #27272a;
+  --border-hover: #3f3f46;
+  --muted: #a1a1aa;
+  --edge-text: #a1a1aa;
+  --edge-text-live: #fafafa;
+  --accent: #3b82f6;
+  --healthy: #22c55e;
+  --degraded: #f59e0b;
+  --incident: #ef4444;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #09090b;
+  --surface: #f4f4f5;
+  --surface-elevated: #e4e4e7;
+  --border: #e4e4e7;
+  --border-hover: #d4d4d8;
+  --muted: #52525b;
+  --edge-text: #52525b;
+  --edge-text-live: #09090b;
 }
 
 @theme inline {
@@ -12,15 +41,152 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.bg-control-grid {
+  background-image:
+    linear-gradient(to right, rgba(39, 39, 42, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 39, 42, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.light .bg-control-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+}
+
+/* Light mode adaptations for surface, border, and text utilities */
+html.light body,
+html.light .bg-\[\#09090B\],
+html.light .bg-\[\#09090B\]\/85,
+html.light .bg-\[\#09090B\]\/90 {
+  background-color: #ffffff;
+}
+
+html.light .bg-\[\#070709\],
+html.light .bg-\[\#0c0c0f\] {
+  background-color: #f8fafc;
+}
+
+html.light .bg-\[\#111114\],
+html.light .bg-zinc-900,
+html.light .bg-zinc-900\/70 {
+  background-color: #f4f4f5;
+}
+
+html.light .bg-zinc-800 {
+  background-color: #e4e4e7;
+}
+
+html.light .border-zinc-800,
+html.light .border-zinc-800\/80,
+html.light .border-zinc-800\/70,
+html.light .border-zinc-700 {
+  border-color: #e4e4e7;
+}
+
+html.light .text-zinc-50,
+html.light .text-zinc-100,
+html.light .text-zinc-200,
+html.light .text-white,
+html.light .hover\:text-white:hover,
+html.light .hover\:text-zinc-100:hover,
+html.light .hover\:text-zinc-200:hover {
+  color: #09090b;
+}
+
+html.light .hover\:bg-zinc-800:hover {
+  background-color: #e4e4e7;
+}
+
+html.light .hover\:bg-zinc-900\/50:hover {
+  background-color: #f4f4f5;
+}
+
+html.light {
+  caret-color: #09090b;
+}
+
+html.light .text-zinc-300 {
+  color: #27272a;
+}
+
+html.light .text-zinc-400 {
+  color: #52525b;
+}
+
+html.light .text-zinc-500 {
+  color: #71717a;
+}
+
+html.light .bg-zinc-100 {
+  background-color: #09090b;
+  color: #ffffff;
+}
+
+html.light .bg-blue-600,
+html.light .bg-emerald-600 {
+  color: #ffffff;
+}
+
+/* Light mode node state backgrounds & semantic text contrast */
+html.light .bg-\[\#0f172a\] {
+  background-color: #dbeafe;
+  border-color: #3b82f6;
+}
+
+html.light .bg-\[\#071a12\] {
+  background-color: #dcfce7;
+  border-color: #22c55e;
+}
+
+html.light .bg-\[\#1f0b0e\] {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+}
+
+html.light .bg-\[\#1c1406\] {
+  background-color: #fef3c7;
+  border-color: #f59e0b;
+}
+
+html.light .text-blue-300,
+html.light .text-blue-400 {
+  color: #1d4ed8;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+
+html.light .text-red-300,
+html.light .text-red-400 {
+  color: #b91c1c;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-flow-dash {
+  animation: flowDash 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
