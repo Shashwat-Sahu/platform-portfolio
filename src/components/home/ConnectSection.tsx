@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Briefcase, Check, Code2, Copy, FileText, Mail, Phone } from "lucide-react";
+import { Briefcase, Check, Code2, Copy, FileText, Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 export function ConnectSection() {
@@ -63,7 +63,7 @@ export function ConnectSection() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-3 border-t border-zinc-800/80 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-3 border-t border-zinc-800/80 pt-6 sm:grid-cols-3">
           <a
             href={PROFILE.github}
             target="_blank"
@@ -88,17 +88,6 @@ export function ConnectSection() {
               LinkedIn
             </span>
             <span className="text-zinc-500">↗</span>
-          </a>
-
-          <a
-            href="tel:+917007599585"
-            className="flex items-center justify-between rounded-lg border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
-          >
-            <span className="inline-flex items-center gap-2">
-              <Phone className="h-4 w-4 text-emerald-400" />
-              +91-7007599585
-            </span>
-            <span className="text-zinc-500">Call</span>
           </a>
 
           <Link

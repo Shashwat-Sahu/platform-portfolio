@@ -57,7 +57,7 @@ export default function ResumePage() {
             Software Engineer | Node.js, C#/.NET Core, Python, TypeScript, Redis, Microservices
           </p>
           <p className="mt-2 font-mono text-xs text-zinc-400 print:text-zinc-600">
-            {PROFILE.location} · +91-7007599585 · {PROFILE.email} ·{" "}
+            {PROFILE.location} · {PROFILE.email} ·{" "}
             <a href={PROFILE.github} className="underline">
               github.com/Shashwat-Sahu
             </a>{" "}
